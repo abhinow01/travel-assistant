@@ -1,0 +1,29 @@
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+
+
+# Node modules
+node_modules
+
+
+# Next.js build
+.next
+out
+dist
+
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+
+# OS files
+.DS_Store
+
+
+# Markdown files (optional)
+*.md

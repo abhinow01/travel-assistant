@@ -1,0 +1,71 @@
+{
+  "goa": [
+    {
+      "name": "Taj Fort Aguada Resort & Spa",
+      "location": "Candolim",
+      "price": 250,
+      "rating": 4.7,
+      "amenities": ["Pool", "Spa", "Beach Access", "Restaurant"]
+    },
+    {
+      "name": "The Leela Goa",
+      "location": "Mobor",
+      "price": 300,
+      "rating": 4.8,
+      "amenities": ["Golf Course", "Multiple Pools", "Kids Club", "Spa"]
+    },
+    {
+      "name": "Alila Diwa Goa",
+      "location": "Majorda",
+      "price": 180,
+      "rating": 4.6,
+      "amenities": ["Pool", "Spa", "Yoga", "Beach Shuttle"]
+    }
+  ],
+  "bali": [
+    {
+      "name": "Four Seasons Resort Bali at Sayan",
+      "location": "Ubud",
+      "price": 450,
+      "rating": 4.9,
+      "amenities": ["Infinity Pool", "Spa", "Yoga", "Valley View"]
+    },
+    {
+      "name": "The St. Regis Bali Resort",
+      "location": "Nusa Dua",
+      "price": 400,
+      "rating": 4.8,
+      "amenities": ["Beach Access", "Butler Service", "Pool", "Fine Dining"]
+    },
+    {
+      "name": "Hanging Gardens of Bali",
+      "location": "Ubud",
+      "price": 350,
+      "rating": 4.7,
+      "amenities": ["Jungle Views", "Infinity Pool", "Spa", "Restaurant"]
+    }
+  ],
+  "paris": [
+    {
+      "name": "The Ritz Paris",
+      "location": "Place Vendôme",
+      "price": 800,
+      "rating": 4.9,
+      "amenities": ["Historic Hotel", "Spa", "Fine Dining", "Bar"]
+    },
+    {
+      "name": "Hôtel Plaza Athénée",
+      "location": "Avenue Montaigne",
+      "price": 750,
+      "rating": 4.8,
+      "amenities": ["Spa", "Michelin Restaurant", "Eiffel Tower View", "Bar"]
+    },
+    {
+      "name": "Le Meurice",
+      "location": "Tuileries",
+      "price": 700,
+      "rating": 4.8,
+      "amenities": ["Palace Hotel", "Michelin Dining", "Spa", "Art Collection"]
+    }
+  ]
+}
