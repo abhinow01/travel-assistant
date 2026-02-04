@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@ai-sdk/openai": "^0.0.66",
+    "@google/genai": "^1.39.0",
+    "@google/generative-ai": "^0.24.1",
     "@react-google-maps/api": "^2.19.3",
     "ai": "^3.4.32",
     "next": "14.1.0",

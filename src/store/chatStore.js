@@ -1,111 +1,131 @@
-import { create } from 'zustand';
-import { saveToStorage, loadFromStorage } from '../lib/storage';
+import { create } from "zustand";
+import { saveToStorage, loadFromStorage } from "../lib/storage";
 
-/**
- * Chat Store
- * Manages all chat sessions and messages
- * Persists to localStorage automatically
- */
 const useChatStore = create((set, get) => ({
-  // All chat sessions { [sessionId]: { id, title, messages, createdAt } }
   sessions: {},
-  
-  // Currently active session ID
   activeSessionId: null,
-  
-  // Initialize store from localStorage
-  initFromStorage: () => {
-    const saved = loadFromStorage('chat-sessions');
+  hydrated: false, // 👈 important
+
+  // Run ONLY on client
+  hydrate: () => {
+    if (get().hydrated) return;
+
+    const saved = loadFromStorage("chat-sessions");
+
     if (saved?.sessions) {
-      set({ 
+      set({
         sessions: saved.sessions,
-        activeSessionId: saved.activeSessionId || null 
+        activeSessionId: saved.activeSessionId,
+        hydrated: true,
       });
+    } else {
+      set({ hydrated: true });
     }
   },
-  
-  // Create a new chat session
+
+  ensureSession: () => {
+    const { sessions, activeSessionId } = get();
+
+    if (!activeSessionId || !sessions[activeSessionId]) {
+      get().createSession();
+    }
+  },
+
   createSession: () => {
-    const sessionId = `session-${Date.now()}`;
-    const newSession = {
-      id: sessionId,
-      title: 'New Trip',
+    const id = `session-${Date.now()}`;
+
+    const session = {
+      id,
+      title: "New Trip",
       messages: [],
       createdAt: new Date().toISOString(),
     };
-    
-    set((state) => {
+
+    set((s) => {
       const updated = {
-        sessions: { ...state.sessions, [sessionId]: newSession },
-        activeSessionId: sessionId,
+        sessions: {
+          ...s.sessions,
+          [id]: session,
+        },
+        activeSessionId: id,
       };
-      saveToStorage('chat-sessions', updated);
+
+      saveToStorage("chat-sessions", updated);
       return updated;
     });
-    
-    return sessionId;
+
+    return id;
   },
-  
-  // Add a message to active session
+
   addMessage: (message) => {
     const { activeSessionId } = get();
     if (!activeSessionId) return;
-    
-    set((state) => {
-      const session = state.sessions[activeSessionId];
-      if (!session) return state;
-      
+
+    set((s) => {
+      const session = s.sessions[activeSessionId];
+      if (!session) return s;
+
       const updatedSession = {
         ...session,
         messages: [...session.messages, message],
-        // Update title based on first user message
-        title: session.messages.length === 0 && message.role === 'user'
-          ? message.content.slice(0, 40) + (message.content.length > 40 ? '...' : '')
-          : session.title,
+
+        title:
+          session.messages.length === 0 &&
+          message.role === "user"
+            ? message.content.slice(0, 40) +
+              (message.content.length > 40 ? "..." : "")
+            : session.title,
       };
-      
+
       const updated = {
-        sessions: { ...state.sessions, [activeSessionId]: updatedSession },
+        sessions: {
+          ...s.sessions,
+          [activeSessionId]: updatedSession,
+        },
         activeSessionId,
       };
-      
-      saveToStorage('chat-sessions', updated);
+
+      saveToStorage("chat-sessions", updated);
       return updated;
     });
   },
-  
-  // Switch to a different session
-  setActiveSession: (sessionId) => {
-    set((state) => {
-      const updated = { activeSessionId: sessionId };
-      saveToStorage('chat-sessions', { ...state, ...updated });
+
+  setActiveSession: (id) => {
+    set((s) => {
+      const updated = { ...s, activeSessionId: id };
+      saveToStorage("chat-sessions", updated);
       return updated;
     });
   },
-  
-  // Get active session
+
   getActiveSession: () => {
     const { sessions, activeSessionId } = get();
     return activeSessionId ? sessions[activeSessionId] : null;
   },
-  
-  // Delete a session
-  deleteSession: (sessionId) => {
-    set((state) => {
-      const { [sessionId]: removed, ...remainingSessions } = state.sessions;
+
+  deleteSession: (id) => {
+    set((s) => {
+      const { [id]: _, ...rest } = s.sessions;
+
       const updated = {
-        sessions: remainingSessions,
-        activeSessionId: state.activeSessionId === sessionId ? null : state.activeSessionId,
+        sessions: rest,
+        activeSessionId:
+          s.activeSessionId === id ? null : s.activeSessionId,
       };
-      saveToStorage('chat-sessions', updated);
+
+      saveToStorage("chat-sessions", updated);
       return updated;
     });
   },
-  
-  // Clear all sessions
+
   clearAll: () => {
-    set({ sessions: {}, activeSessionId: null });
-    saveToStorage('chat-sessions', { sessions: {}, activeSessionId: null });
+    const cleared = {
+      sessions: {},
+      activeSessionId: null,
+    };
+
+    set(cleared);
+    saveToStorage("chat-sessions", cleared);
   },
 }));
 

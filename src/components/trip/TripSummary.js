@@ -14,10 +14,8 @@ export default function TripSummary() {
   }
   
   return (
-    <div className="bg-gradient-to-r from-blue-600 to-blue-500 text-white p-6 shadow-lg">
-      <div className="flex items-start gap-4">
-        <div className="text-4xl">✈️</div>
-        
+    <div className="bg-gradient-to-r from-black to-black/80 text-white p-6 shadow-lg">
+      <div className="flex items-start gap-4">        
         <div className="flex-1">
           <h2 className="text-2xl font-bold mb-2">
             {destination.name}

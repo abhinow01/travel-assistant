@@ -16,7 +16,7 @@ export default function ChatMessage({ message }) {
       <div 
         className={`max-w-[75%] rounded-2xl px-5 py-3 ${
           isUser 
-            ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-500/30' 
+            ? 'bg-gradient-to-r from-black to-black/80 text-white shadow-lg shadow-black/30' 
             : 'bg-white border border-gray-200 text-gray-800 shadow-sm'
         }`}
       >

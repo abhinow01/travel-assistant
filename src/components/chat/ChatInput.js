@@ -42,7 +42,7 @@ export default function ChatInput({ onSend, disabled }) {
         <button
           type="submit"
           disabled={disabled || !input.trim()}
-          className="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-500 text-white font-medium rounded-xl hover:from-blue-700 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40"
+          className="px-6 py-3 bg-black text-white font-medium rounded-xl hover:from-black hover:to-black/80 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-black/30 hover:shadow-xl hover:shadow-black/40"
         >
           <svg 
             className="w-5 h-5" 

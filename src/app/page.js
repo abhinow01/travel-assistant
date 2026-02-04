@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Sidebar from '../components/Sidebar';
 import ChatWindow from '../components/chat/ChatWindow';
 import MapPanel from '../components/map/MapPanel';
@@ -8,7 +8,7 @@ import TripSummary from '../components/trip/TripSummary';
 import PlacesList from '../components/trip/PlacesList';
 import useChatStore from '../store/chatStore';
 import useTripStore from '../store/tripStore';
-
+import initFromStorage from '../store/chatStore'
 /**
  * Main Page Component
  * Three-panel layout: Sidebar | Chat | Map+Places
@@ -16,13 +16,33 @@ import useTripStore from '../store/tripStore';
 export default function Home() {
   const { createSession, activeSessionId } = useChatStore();
   const { isMapVisible } = useTripStore();
-  
+  const initialized = useRef(false);
+const hydrate = useChatStore((s) => s.hydrate);
+const ensureSession = useChatStore((s) => s.ensureSession);
+const hydrated = useChatStore((s) => s.hydrated);
   // Create initial session on mount if none exists
-  useEffect(() => {
-    if (!activeSessionId) {
-      createSession();
-    }
-  }, []);
+  // useEffect(() => {
+  //   if(initialized.current) return ;
+  //   initialized.current = true;
+  //   const { initFromStorage, createSession } = useChatStore.getState();
+  //   initFromStorage();
+  //  setTimeout(()=>{
+  //   const state = useChatStore.getState();
+  //   const hasNoSessions = Object.keys(state.sessions).length === 0 ;
+  //   if(hasNoSessions){
+  //     createSession();
+  //   }
+  //  },0)
+  // }, [activeSessionId]);
+useEffect(() => {
+  hydrate();
+}, []);
+
+useEffect(() => {
+  if (hydrated) {
+    ensureSession();
+  }
+}, [hydrated]);
   
   return (
     <div className="flex h-screen overflow-hidden bg-gray-100">
